@@ -1,0 +1,299 @@
+/* ==========================================================================
+   自绘目录式首页的样式（CourseIndex.vue）
+   --------------------------------------------------------------------------
+   六个学习站共用这一份。差异靠外层 class 控制：
+     .ci--glass   深色玻璃（learn-web / learn-data-mining，压在背景图上）
+     .ci--paper   纸面浅色（learn-mysql / learn-ctf）
+     .ci--plain   原生默认（learn-linux / learn-git）
+   颜色一律走 VitePress 主题变量，深浅色都能用。
+   ========================================================================== */
+
+.ci {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4px 0 48px;
+}
+
+.ci__greet {
+  margin-bottom: 22px;
+}
+
+/* ---------- 头部 ---------- */
+
+.ci__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.ci__head-main {
+  max-width: 660px;
+  min-width: 0;
+}
+
+.ci__eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--vp-c-text-3);
+}
+
+.ci__title {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--vp-c-text-1);
+}
+
+.ci__lead {
+  margin: 0 0 20px;
+  max-width: 34em;
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: var(--vp-c-text-2);
+}
+
+.ci__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ci__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+}
+
+.ci__btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+
+.ci__btn--primary {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #fff;
+}
+
+.ci__btn--primary:hover {
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+.ci__art {
+  flex: 0 0 auto;
+}
+
+.ci__art img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  border-radius: 14px;
+}
+
+/* ---------- 目录 ---------- */
+
+.ci__catalog {
+  margin-top: 44px;
+}
+
+.ci__catalog-title {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--vp-c-text-3);
+}
+
+.ci__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.ci__card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+.ci--glass .ci__card {
+  border-color: rgba(255, 255, 255, 0.13);
+  background: rgba(18, 16, 30, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.ci--paper .ci__card {
+  border-color: transparent;
+  background: var(--vp-c-bg-soft);
+}
+
+.ci__card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.ci__num {
+  flex: 0 0 auto;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  color: var(--vp-c-brand-1);
+}
+
+.ci__card-title {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--vp-c-text-1);
+}
+
+.ci__count {
+  flex: 0 0 auto;
+  padding: 1px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+  white-space: nowrap;
+}
+
+.ci__desc {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--vp-c-text-2);
+}
+
+.ci__more {
+  margin-top: 10px;
+}
+
+.ci__more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  color: var(--vp-c-brand-1);
+}
+
+.ci__more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ci__more > summary::before {
+  content: '＋';
+  font-size: 12px;
+  line-height: 1;
+}
+
+.ci__more[open] > summary::before {
+  content: '－';
+}
+
+.ci__list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--vp-c-divider);
+}
+
+.ci__list li {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.ci__list a {
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+
+.ci__list a:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+.ci__enter {
+  margin-top: 12px;
+  font-size: 13.5px;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.ci__enter:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 底部姊妹站 ---------- */
+
+.ci__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 13.5px;
+  color: var(--vp-c-text-3);
+}
+
+.ci__foot-label {
+  letter-spacing: 0.1em;
+}
+
+.ci__foot a {
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+}
+
+.ci__foot a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+/* ---------- 窄屏 ---------- */
+
+@media (max-width: 768px) {
+  .ci__head {
+    flex-direction: column-reverse;
+    gap: 20px;
+  }
+
+  .ci__art img {
+    max-width: 200px;
+  }
+
+  .ci__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ci__lead {
+    font-size: 15.5px;
+  }
+}
